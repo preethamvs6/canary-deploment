@@ -158,8 +158,10 @@ pipeline {
             echo '🎉 PIPELINE SUCCESSFUL'
             echo "Action executed: ${params.DEPLOY_ACTION}"
             echo 'Stable UI running: http://localhost:3000'
-            if (params.DEPLOY_ACTION == 'DEPLOY_BOTH' || params.DEPLOY_ACTION == 'DEPLOY_CANARY_ONLY') {
-                echo 'Canary UI running: http://localhost:3001'
+            script {
+                if (params.DEPLOY_ACTION == 'DEPLOY_BOTH' || params.DEPLOY_ACTION == 'DEPLOY_CANARY_ONLY') {
+                    echo 'Canary UI running: http://localhost:3001'
+                }
             }
             echo '==================================================='
         }
